@@ -1,12 +1,15 @@
 services:
   jekyll:
-    image: jekyll/jekyll:4
-    command: jekyll serve --watch --incremental --future
+    # keep in sync with .ruby-version
+    image: ruby:3.4
+    # use docker-compose.override.yml if your UID/GID differs...
+    user: "1000:100"
+    working_dir: /srv/jekyll
+    environment:
+      HOME: /tmp
+      BUNDLE_PATH: /srv/jekyll/vendor/bundle
+    command: sh -c "bundle install && bundle exec jekyll serve --watch --incremental --future --host 0.0.0.0"
     ports:
       - 4000:4000
-    environment:
-      # use docker-compose.override.yml if your UID/GID differs...
-      JEKYLL_UID: 1000
-      JEKYLL_GID: 100
     volumes:
       - .:/srv/jekyll:Z
