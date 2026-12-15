@@ -1,5 +1,7 @@
 source 'https://rubygems.org'
 
+gem 'jekyll', '~> 4.4'
+
 gem 'jemoji'
 gem 'kramdown', '~> 2.5'
 gem 'rouge'
