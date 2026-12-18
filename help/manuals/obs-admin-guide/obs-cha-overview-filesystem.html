@@ -2,7 +2,7 @@
 <!DOCTYPE html><html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head><title>File System Overview | Administrator Guide</title><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes"/><link rel="stylesheet" type="text/css" href="static/css/style-new.css"/>
 <link rel="schema.dc" href="http://purl.org/dc/elements/1.1/"/><link rel="schema.dcterms" href="http://purl.org/dc/terms/"/>
 <meta name="dcterms.modified" content=""/>
-<meta name="dcterms.dateSubmitted" content="2026-12-15"/>
+<meta name="dcterms.dateSubmitted" content="2026-12-18"/>
 <meta name="title" content="File System Overview"/>
 <meta name="description" content="File System Overview"/>
 <meta name="book-title" content="Administrator Guide"/>
@@ -34,7 +34,7 @@
         "url": "https://documentation.suse.com"
       }
     ],
-    "datePublished": "2026-12-15T13:58+02:00",
+    "datePublished": "2026-12-18T12:37+02:00",
     "about": [
 
     ],
@@ -1954,7 +1954,7 @@ if (-r $hostconfig) {
 │           └── wget</pre></div></section><section class="sect2" id="src-obs-tree-cloudupload-directory" data-id-title="cloudupload Directory"><div class="titlepage"><div><div><div class="title-container"><h3 class="title"><span class="title-number-name"><span class="title-number">3.3.2 </span><span class="title-name"><code class="filename">cloudupload</code> Directory</span></span> <a title="Permalink" class="permalink" href="obs-cha-overview-filesystem.html#src-obs-tree-cloudupload-directory">#</a></h3><div class="icons"><a target="_blank" class="icon-reportbug" title="Report an issue"> </a></div></div></div></div></div><p>Info for cloud upload jobs is stored here, it has a subdir named <span><em class="emphasis">done</em></span> for storing the already finished jobs.</p></section><section class="sect2" id="src-obs-tree-db-directory" data-id-title="db Directory"><div class="titlepage"><div><div><div class="title-container"><h3 class="title"><span class="title-number-name"><span class="title-number">3.3.3 </span><span class="title-name"><code class="filename">db</code> Directory</span></span> <a title="Permalink" class="permalink" href="obs-cha-overview-filesystem.html#src-obs-tree-db-directory">#</a></h3><div class="icons"><a target="_blank" class="icon-reportbug" title="Report an issue"> </a></div></div></div></div></div><p>Back-end database root directory use by the source server, repo
     server scheduler and publisher. Nobody should touch this.</p></section><section class="sect2" id="src-obs-tree-diffcache-directory" data-id-title="diffcache Directory"><div class="titlepage"><div><div><div class="title-container"><h3 class="title"><span class="title-number-name"><span class="title-number">3.3.4 </span><span class="title-name"><code class="filename">diffcache</code> Directory</span></span> <a title="Permalink" class="permalink" href="obs-cha-overview-filesystem.html#src-obs-tree-diffcache-directory">#</a></h3><div class="icons"><a target="_blank" class="icon-reportbug" title="Report an issue"> </a></div></div></div></div></div><p>Cache for source server compare operations.</p></section><section class="sect2" id="src-obs-tree-events-directory" data-id-title="events Directory"><div class="titlepage"><div><div><div class="title-container"><h3 class="title"><span class="title-number-name"><span class="title-number">3.3.5 </span><span class="title-name"><code class="filename">events</code> Directory</span></span> <a title="Permalink" class="permalink" href="obs-cha-overview-filesystem.html#src-obs-tree-events-directory">#</a></h3><div class="icons"><a target="_blank" class="icon-reportbug" title="Report an issue"> </a></div></div></div></div></div><p>Communication between services.</p></section><section class="sect2" id="src-obs-tree-info-directory" data-id-title="info Directory"><div class="titlepage"><div><div><div class="title-container"><h3 class="title"><span class="title-number-name"><span class="title-number">3.3.6 </span><span class="title-name"><code class="filename">info</code> Directory</span></span> <a title="Permalink" class="permalink" href="obs-cha-overview-filesystem.html#src-obs-tree-info-directory">#</a></h3><div class="icons"><a target="_blank" class="icon-reportbug" title="Report an issue"> </a></div></div></div></div></div><p>Scheduler information managed by the scheduler and used by the repo
     server.</p></section><section class="sect2" id="src-obs-tree-jobs-directory" data-id-title="jobs Directory"><div class="titlepage"><div><div><div class="title-container"><h3 class="title"><span class="title-number-name"><span class="title-number">3.3.7 </span><span class="title-name"><code class="filename">jobs</code> Directory</span></span> <a title="Permalink" class="permalink" href="obs-cha-overview-filesystem.html#src-obs-tree-jobs-directory">#</a></h3><div class="icons"><a target="_blank" class="icon-reportbug" title="Report an issue"> </a></div></div></div></div></div><p>The build jobs are stored in the /srv/obs/jobs directory. They are
-    organized bybuild architecture:</p><div class="verbatim-wrap"><pre class="screen">jobs
+    organized by build architecture:</p><div class="verbatim-wrap"><pre class="screen">jobs
 ├── armv7l
 ├── i586
 ├── load

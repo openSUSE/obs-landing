@@ -2,7 +2,7 @@
 <!DOCTYPE html><html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head><title>Installation and Configuration | Administrator Guide</title><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes"/><link rel="stylesheet" type="text/css" href="static/css/style-new.css"/>
 <link rel="schema.dc" href="http://purl.org/dc/elements/1.1/"/><link rel="schema.dcterms" href="http://purl.org/dc/terms/"/>
 <meta name="dcterms.modified" content=""/>
-<meta name="dcterms.dateSubmitted" content="2026-12-15"/>
+<meta name="dcterms.dateSubmitted" content="2026-12-18"/>
 <meta name="title" content="Installation and Configuration"/>
 <meta name="description" content="Installation and Configuration"/>
 <meta name="book-title" content="Administrator Guide"/>
@@ -34,7 +34,7 @@
         "url": "https://documentation.suse.com"
       }
     ],
-    "datePublished": "2026-12-15T13:58+02:00",
+    "datePublished": "2026-12-18T12:37+02:00",
     "about": [
 
     ],
@@ -399,7 +399,7 @@ openSUSE:12.3 project as specified on the opensuse.org Build Service.
     server:</p><div class="verbatim-wrap"><pre class="screen">osc -c ~/.obsadmin_osc.rc api /distributions -T /tmp/distributions.xml</pre></div></section></section><section class="sect1" id="worker-farm" data-id-title="Worker Farm"><div class="titlepage"><div><div><div class="title-container"><h2 class="title"><span class="title-number-name"><span class="title-number">2.3 </span><span class="title-name">Worker Farm</span></span> <a title="Permalink" class="permalink" href="obs-cha-installation-and-configuration.html#worker-farm">#</a></h2><div class="icons"><a target="_blank" class="icon-reportbug" title="Report an issue"> </a></div></div></div></div></div><p>To not burden your OBS back-end daemons with the unpredictable load
    package builds can produce (think someone builds a monstrous package like
    LibreOffice) you should not run OBS workers on the same host as the rest of
-   the back-end daemons.</p><div id="id-1.3.6.5.3" class="admonition important normal"><img class="symbol" alt="Important" title="Important" src="static/images/icon-important.svg"/><div class="admon-title">Important</div><p>You back-end need to be configured to use the correct hostnames for
+   the back-end daemons.</p><div id="id-1.3.6.5.3" class="admonition important normal"><img class="symbol" alt="Important" title="Important" src="static/images/icon-important.svg"/><div class="admon-title">Important</div><p>Your back-end need to be configured to use the correct hostnames for
     the repo and source server and the ports need to be reachable by the
     workers. Also, the IP addresses of the workers need to be allowed to connect
     the services. (look at the
@@ -416,13 +416,13 @@ systemctl start obsworker</pre></div></section><section class="sect1" id="distri
     isolate it from the public part.</p></div><p>On all back-end hosts you need to install the obs-server package. On
    the front-end host you need to install the obs-api package.</p><div id="id-1.3.6.6.6" class="admonition important normal"><img class="symbol" alt="Important" title="Important" src="static/images/icon-important.svg"/><div class="admon-title">Important</div><p>Only one source server instance can be exist on a single OBS
     installation.</p></div><p>The binary back-end can be split on project level, this is called
-   partitioning.</p><p>On one partition following services needs to be configured and
+   partitioning.</p><p>On one partition the following services need to be configured and
    run:</p><div class="orderedlist"><ol class="orderedlist" type="1"><li class="listitem"><p> repserver </p></li><li class="listitem"><p> schedulers </p></li><li class="listitem"><p> dispatcher </p></li><li class="listitem"><p> warden </p></li><li class="listitem"><p> publisher </p></li></ol></div><p>You do not need to share any directories on File System level between
    the partitions.</p><p>Here some example for partitioning:</p><div class="orderedlist"><ol class="orderedlist" type="1"><li class="listitem"><p> A main partition for everything not in the others (host mainbackend)
     </p></li><li class="listitem"><p> A home partition for all home projects of the users (host
      homebackend) </p></li><li class="listitem"><p> A release partition for released software projects (host
      releasebackend) </p></li></ol></div><p>The configuration is done in the back-end config file <span><span class="emphasis"><strong>/usr/lib/obs/server/BSConfig.pm</strong></span></span>. Most parts of the
-   file can be shared between the back-ends.</p><p>Here the important parts of the mainbackend of out testobs.org
+   file can be shared between the back-ends.</p><p>Here are the important parts of the mainbackend of our testobs.org
    installation:</p><div class="verbatim-wrap"><pre class="screen">[...]
 my $hostname = Net::Domain::hostfqdn() || 'localhost';
 # IP corresponding to hostname (only used for $ipaccess); fallback to localhost since inet_aton may fail to resolve at shutdown.
@@ -508,7 +508,7 @@ systemctl start obswarden.service</pre></div><p>On the worker machines you shoul
      Nagios plugin and can be downloaded at <a class="link" href="https://exchange.nagios.org/" target="_blank">https://exchange.nagios.org/</a>.</p><div class="verbatim-wrap"><pre class="screen">check_mem.pl -f -C -w 10 -c 5</pre></div></section><section class="sect3" id="monitoring-common-checks-ntp-check-date-and-time" data-id-title="NTP: Checking Date and Time"><div class="titlepage"><div><div><div class="title-container"><h4 class="title"><span class="title-number-name"><span class="title-number">2.5.2.3 </span><span class="title-name">NTP: Checking Date and Time</span></span> <a title="Permalink" class="permalink" href="obs-cha-installation-and-configuration.html#monitoring-common-checks-ntp-check-date-and-time">#</a></h4><div class="icons"><a target="_blank" class="icon-reportbug" title="Report an issue"> </a></div></div></div></div></div><p>This check will compare the local time with the time provided by the
      NTP server pool.ntp.org (-H pool.ntp.org). It will output a warning if the
      time differs by 0.5 seconds (-w 0.5) and output a critical if the time
-     differs by 1 seconds (-c 1).</p><div class="verbatim-wrap"><pre class="screen">check_ntp_time -H pool.ntp.org -w 0.5 -c 1</pre></div></section><section class="sect3" id="monitoring-common-checks-ping-check-that-the-server-is-alive" data-id-title="Ping: Checking That the Server Is Alive"><div class="titlepage"><div><div><div class="title-container"><h4 class="title"><span class="title-number-name"><span class="title-number">2.5.2.4 </span><span class="title-name">Ping: Checking That the Server Is Alive</span></span> <a title="Permalink" class="permalink" href="obs-cha-installation-and-configuration.html#monitoring-common-checks-ping-check-that-the-server-is-alive">#</a></h4><div class="icons"><a target="_blank" class="icon-reportbug" title="Report an issue"> </a></div></div></div></div></div><p>This plugin checks if the server responds to a ping request and it
+     differs by 1 seconds (-c 1).</p><div class="verbatim-wrap"><pre class="screen">check_ntp_time -H pool.ntp.org -w 0.5 -c 1</pre></div></section><section class="sect3" id="monitoring-common-checks-ping-check-that-the-server-is-alive" data-id-title="Ping: Checking that the Server is Alive"><div class="titlepage"><div><div><div class="title-container"><h4 class="title"><span class="title-number-name"><span class="title-number">2.5.2.4 </span><span class="title-name">Ping: Checking that the Server is Alive</span></span> <a title="Permalink" class="permalink" href="obs-cha-installation-and-configuration.html#monitoring-common-checks-ping-check-that-the-server-is-alive">#</a></h4><div class="icons"><a target="_blank" class="icon-reportbug" title="Report an issue"> </a></div></div></div></div></div><p>This plugin checks if the server responds to a ping request and it
      will output a warning if the respond time exceeds 200ms or 30 percent
      package loss (-w 200.0,30%) and output a critical if the respond time
      exceeds 500ms or 60 percent package loss.</p><div class="verbatim-wrap"><pre class="screen">check_icmp -H server -w 200.0,30% -c 500.0,60%</pre></div></section><section class="sect3" id="monitoring-common-checks-load-check-the-load-on-the-server" data-id-title="Load: Checking the Load on the Server"><div class="titlepage"><div><div><div class="title-container"><h4 class="title"><span class="title-number-name"><span class="title-number">2.5.2.5 </span><span class="title-name">Load: Checking the Load on the Server</span></span> <a title="Permalink" class="permalink" href="obs-cha-installation-and-configuration.html#monitoring-common-checks-load-check-the-load-on-the-server">#</a></h4><div class="icons"><a target="_blank" class="icon-reportbug" title="Report an issue"> </a></div></div></div></div></div><p>This check will output a warning if the load value exceeded 7.0 in
