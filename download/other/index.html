@@ -70,28 +70,37 @@ title: Download
     <div class="sixteen wide column">
       <h3>Packages</h3>
       <p>
-        If you already have a Linux server running you can use our binary packages to install OBS and follow our
-        <a href="https://github.com/openSUSE/open-build-service/blob/master/README.md" target="_blank">README</a> to set everything
-        up yourself. Currently we maintain packages for the openSUSE and SUSE Linux Enterprise distributions.
+        If you already have a Linux server running you can use our binary packages to install and setup OBS
+        yourself. Currently we maintain packages for the openSUSE and SUSE Linux Enterprise distributions.
       </p>
       <div class="ui raised secondary segment">
         <h4 class="ui header">SUSE Linux Enterprise</h4>
         <p class="code">
-          zypper ar -f https://download.opensuse.org/repositories/OBS:/Server:/2.10/15.5/OBS:Server:2.10.repo
+          zypper ar -f https://download.opensuse.org/repositories/OBS:/Server:/2.10/15.7/OBS:Server:2.10.repo
         </p>
         <p class="code">
           zypper in -t pattern OBS_Server
+        </p>
+        <p class="code">
+          /usr/lib/obs/server/setup-appliance.sh --force
         </p>
       </div>
       <div class="ui raised secondary segment">
         <h4 class="ui header">openSUSE</h4>
         <p class="code">
-          zypper ar -f https://download.opensuse.org/repositories/OBS:/Server:/2.10/15.5/OBS:Server:2.10.repo
+          zypper ar -f https://download.opensuse.org/repositories/OBS:/Server:/2.10/16.0/OBS:Server:2.10.repo
         </p>
         <p class="code">
           zypper in -t pattern OBS_Server
         </p>
+        <p class="code">
+          /usr/lib/obs/server/setup-appliance.sh --force
+        </p>
       </div>
+      <p>
+        If you have a more complex setup (e.g. a distributed backend), we recommend reading the
+        <a href="https://openbuildservice.org/help/manuals/obs-admin-guide/cha-obs-admin">High-level Overview chapter in our Administrator Guide</a>.
+      </p>
     </div>
 
     <div class="sixteen wide column">
