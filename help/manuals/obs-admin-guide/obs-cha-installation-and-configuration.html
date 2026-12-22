@@ -2,7 +2,7 @@
 <!DOCTYPE html><html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head><title>Installation and Configuration | Administrator Guide</title><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes"/><link rel="stylesheet" type="text/css" href="static/css/style-new.css"/>
 <link rel="schema.dc" href="http://purl.org/dc/elements/1.1/"/><link rel="schema.dcterms" href="http://purl.org/dc/terms/"/>
 <meta name="dcterms.modified" content=""/>
-<meta name="dcterms.dateSubmitted" content="2026-12-18"/>
+<meta name="dcterms.dateSubmitted" content="2026-12-22"/>
 <meta name="title" content="Installation and Configuration"/>
 <meta name="description" content="Installation and Configuration"/>
 <meta name="book-title" content="Administrator Guide"/>
@@ -34,7 +34,7 @@
         "url": "https://documentation.suse.com"
       }
     ],
-    "datePublished": "2026-12-18T12:37+02:00",
+    "datePublished": "2026-12-22T11:52+02:00",
     "about": [
 
     ],
@@ -236,7 +236,7 @@ openssl rsa -in secret.pem -out _pubkey -outform PEM -pubout</pre></div></sectio
        <span><span class="emphasis"><strong>secret.pem</strong></span></span> and are kept in <span><span class="emphasis"><strong>/etc/obs/cloudupload</strong></span></span>.
       </p></section></section></section></section><section class="sect2" id="simple-installation-frontend-installation" data-id-title="Front-end Installation"><div class="titlepage"><div><div><div class="title-container"><h3 class="title"><span class="title-number-name"><span class="title-number">2.2.2 </span><span class="title-name">Front-end Installation</span></span> <a title="Permalink" class="permalink" href="obs-cha-installation-and-configuration.html#simple-installation-frontend-installation">#</a></h3><div class="icons"><a target="_blank" class="icon-reportbug" title="Report an issue"> </a></div></div></div></div></div><p>You need to install the "obs-api" package for this and a MySQL
     server.</p><section class="sect3" id="simple-installation-frontend-installation-mysql-setup" data-id-title="MySQL Setup"><div class="titlepage"><div><div><div class="title-container"><h4 class="title"><span class="title-number-name"><span class="title-number">2.2.2.1 </span><span class="title-name">MySQL Setup</span></span> <a title="Permalink" class="permalink" href="obs-cha-installation-and-configuration.html#simple-installation-frontend-installation-mysql-setup">#</a></h4><div class="icons"><a target="_blank" class="icon-reportbug" title="Report an issue"> </a></div></div></div></div></div><p>Make sure that the mysql server is started on every system reboot
-     (use "insserv mysql" for permanent start). You should run
+     (use "systemctl enable mysql" for permanent start). You should run
      mysql_secure_installation and follow the instructions.</p><p>Create the empty production databases:</p><div class="verbatim-wrap"><pre class="screen"># mysql -u root -p
 mysql&gt; create database api_production;
 mysql&gt; quit</pre></div><p>

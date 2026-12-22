@@ -2,7 +2,7 @@
 <!DOCTYPE html><html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head><title>Build Configuration | User Guide</title><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes"/><link rel="stylesheet" type="text/css" href="static/css/style-new.css"/>
 <link rel="schema.dc" href="http://purl.org/dc/elements/1.1/"/><link rel="schema.dcterms" href="http://purl.org/dc/terms/"/>
 <meta name="dcterms.modified" content=""/>
-<meta name="dcterms.dateSubmitted" content="2026-12-18"/>
+<meta name="dcterms.dateSubmitted" content="2026-12-22"/>
 <meta name="title" content="Build Configuration"/>
 <meta name="description" content="Build Configuration"/>
 <meta name="book-title" content="User Guide"/>
@@ -34,7 +34,7 @@
         "url": "https://documentation.suse.com"
       }
     ],
-    "datePublished": "2026-12-18T12:37+02:00",
+    "datePublished": "2026-12-22T11:52+02:00",
     "about": [
 
     ],
@@ -176,7 +176,10 @@ Support: pax debbuild</pre></div></dd><dt id="vl-prjconfig-buildflags"><span cla
                and buildah.</p></dd><dt id="vl-prjconfig-buildflags-container-build-format"><span class="term"><em class="parameter">container-build-format:FORMAT</em></span></dt><dd><p>For podman container builds, it specifies the container config format.
                Possible values are 'docker' and 'oci'. The default is 'docker'. The 'docker'
                format allows a few extensions like ONBUILD, SHELL, DOMAINNAME, COMMENT,
-               HEALTHCHECK amongst others.</p></dd></dl></div></dd><dt id="vl-prjconfig-conflict"><span class="term"><em class="parameter">Conflict: <em class="replaceable">PACKAGE</em></em></span></dt><dd><p>Specify that a package must not be installed in the build environment.</p></dd><dt id="id-1.2.7.3.4.9.6"><span class="term"><em class="parameter">Conflict: <em class="replaceable">PACKAGE_A</em>:<em class="replaceable">PACKAGE_B</em></em></span></dt><dd><p>Specify a synthetic conflict between two given packages.</p></dd><dt id="vl-prjconfig-constraint"><span class="term"><em class="parameter">Constraint: <em class="replaceable">SELECTOR</em> <em class="replaceable">STRING</em></em> (OBS 2.4 or later)</span></dt><dd><p>
+               HEALTHCHECK amongst others.</p></dd><dt id="vl-prjconfig-buildflags-patchinfo-type-synced"><span class="term"><em class="parameter">patchinfo-type-synced</em></span></dt><dd><p>Patchinfo packages collect binaries only initial by default. Aftwards they
+               update only metadata, but a newer binary build is not taken. 
+               In staging projects this behaviour may not be wanted and can get set to update
+               binaries always using this flag.</p></dd></dl></div></dd><dt id="vl-prjconfig-conflict"><span class="term"><em class="parameter">Conflict: <em class="replaceable">PACKAGE</em></em></span></dt><dd><p>Specify that a package must not be installed in the build environment.</p></dd><dt id="id-1.2.7.3.4.9.6"><span class="term"><em class="parameter">Conflict: <em class="replaceable">PACKAGE_A</em>:<em class="replaceable">PACKAGE_B</em></em></span></dt><dd><p>Specify a synthetic conflict between two given packages.</p></dd><dt id="vl-prjconfig-constraint"><span class="term"><em class="parameter">Constraint: <em class="replaceable">SELECTOR</em> <em class="replaceable">STRING</em></em> (OBS 2.4 or later)</span></dt><dd><p>
       Define build constraints for build jobs. The selector is a
       colon-separated list which gets a string assigned. See the build job
       constraints page for details.
