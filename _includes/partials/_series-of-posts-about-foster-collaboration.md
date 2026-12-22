@@ -6,4 +6,5 @@ the [Package Version Information](/2025/10/23/foster-collaboration). Then came [
 when a request is accepted. Following that, [Package Version Tracking gained new capabilities](/2026/02/20/version-tracking-improvements) like upstream release notifications
 and user documentation. We then introduced [New Version Tracking through API and Automatic Labeling](/2026/03/05/foster-collaboration), followed by a
 [Quick Update on the Package Version Tracking Feature in OBS](/2026/04/02/package-version-tracking-updates).
-This time we focused on [Quick Filtering by Label](/2026/05/15/label-filtering) for projects, requests and notifications.
+Then we focused on [Quick Filtering by Label](/2026/05/15/label-filtering) for projects, requests and notifications.
+This time we bring [More Package Versions at a Glance and Filtering by Multiple Labels](/2026/12/23/version-tracking-and-label-improvements).
